@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Russisch im Alltag</title>
+<meta name="claude:search" content="Lern-App auf Deutsch für den russischen Grundwortschatz. Der Reiter Täglich stellt jeden Tag 5 Vokabeln und 5 Sätze mit den Fällen zusammen. Der Reiter Vokabeln zeigt Wörter nach Themen mit Betonung, Umschrift und Aussprache zum Antippen, dazu Übungsrunden mit 10 Wörtern und ein Reiter mit den Fehlern des Tages, die man alle einmal wiederholt. Bei richtigen Antworten tanzt eine Babuschka über den Bildschirm. Der Reiter Satzstellung erklärt die sechs Fälle und den Satzbau mit farbigen Beispielsätzen und Übungen. Kobaltblau und weiß wie Gschel-Porzellan, mit einer Reihe Matrjoschkas.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d3fa8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Russisch">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:"Yeseva One";src:url(yeseva-one-cyrillic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Yeseva One";src:url(yeseva-one-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1638);--ink:light-dark(#10193a,#eef2ff);--blue:light-dark(#1d3fa8,#2a4fc4);--line:light-dark(#c9d3f2,#33457f);--soft:light-dark(#e9eefc,#17265a);--red:light-dark(#c8202f,#ff7f86);--ok:light-dark(#1d3fa8,#9db6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+header,nav,main{padding-inline:max(16px,calc(50vw - 380px),env(safe-area-inset-left,0px))}
+button,select,input{font:inherit;color:inherit;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 14px;width:100%}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.go{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#1d3fa8;color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 18px);display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font:400 clamp(30px,8vw,46px)/1.05 "Yeseva One",Georgia,serif;margin:0 0 6px}
+header p{margin:0 0 18px}
+header svg{width:min(46%,300px);flex:none;display:block}
+nav{background:#1d3fa8;display:grid;grid-template-columns:.9fr 1.05fr 1.35fr 1.05fr;gap:3px;position:sticky;top:env(safe-area-inset-top,0px);z-index:2}
+nav button{border:0;border-radius:12px 12px 0 0;background:#ffffff22;color:#fff;font-weight:600;font-size:clamp(13px,3.6vw,17px);padding-inline:2px}
+nav [aria-selected=true]{background:var(--bg);color:var(--ink)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#1d3fa8;z-index:3}
+@media (min-width:700px) and (min-height:500px){
+body{font-size:19px}header,nav,main{padding-inline:max(28px,calc(50vw - 480px))}
+header{padding-top:calc(env(safe-area-inset-top,0px) + 26px)}h1{font-size:52px}
+nav button{font-size:19px!important;min-height:54px}
+main{padding-top:26px}
+}
+@media (max-height:499px){header{padding-top:calc(env(safe-area-inset-top,0px) + 8px)}h1{font-size:26px}header p{margin-bottom:8px}header svg{width:130px}}
+main{padding-block:18px calc(40px + env(safe-area-inset-bottom,0px))}
+</style>
+<header><div><h1>Russisch im Alltag</h1><p id="sum"></p></div><svg id="dolls" viewBox="0 0 300 150" aria-hidden="true"></svg></header>
+<nav role="tablist" aria-label="Bereiche"><button role="tab" id="t-day">Täglich</button><button role="tab" id="t-voc">Vokabeln</button><button role="tab" id="t-satz">Satzstellung</button><button role="tab" id="t-bad">Fehler</button></nav>
+<style>
+label{font-weight:600}
+h2{font:400 24px/1.15 "Yeseva One",Georgia,serif;margin:26px 0 6px}
+.hint{margin:10px 0;font-size:15px}
+.w{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;background:none}
+.w b{display:block;font-size:20px;line-height:1.25}.w small{font-size:15px;opacity:.8}.w i{font-style:normal;display:block;color:var(--red);font-size:15px}
+.w.k>span:last-child::after{content:" ✓";color:var(--ok);font-weight:700}
+#q{margin-top:12px}.three{grid-template-columns:repeat(3,1fr)}.three button{padding-inline:2px;font-size:clamp(14px,3.9vw,17px)}.hero>:last-child:nth-child(odd){grid-column:1/-1}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{height:10px;border-radius:9px;background:var(--soft);margin:16px 0 6px;overflow:hidden}.bar span{display:block;height:100%;background:var(--blue)}
+.card{background:var(--blue);color:#fff;border-radius:22px;padding:26px 16px;margin:12px 0;text-align:center;scroll-margin-top:70px}
+.card b{display:block;font-size:clamp(28px,8vw,40px);line-height:1.2;overflow-wrap:break-word}
+.card span{display:block}.card .a{margin-top:12px;padding-top:12px;border-top:1px solid #ffffff77;font-size:24px;font-weight:600}
+.opt{display:grid;gap:8px}.opt button{text-align:left}
+.opt .y{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700;opacity:1}.opt .n{border-color:var(--red);color:var(--red);text-decoration:line-through;opacity:1}
+.msg{min-height:1.5em;margin:12px 0 0;font-weight:700}
+.wide{margin-top:10px}
+:root{--N:light-dark(#1d3fa8,#9db6ff);--G:light-dark(#b3172a,#ff9aa2);--D:light-dark(#1a6b3c,#7fdca4);--A:light-dark(#a34700,#ffb570);--I:light-dark(#7a2a96,#e2a6f7);--P:light-dark(#00687a,#7bd9ea)}
+.cN{color:var(--N)}.cG{color:var(--G)}.cD{color:var(--D)}.cA{color:var(--A)}.cI{color:var(--I)}.cP{color:var(--P)}
+.bN{background:#1d3fa8}.bG{background:#b3172a}.bD{background:#1a6b3c}.bA{background:#a34700}.bI{background:#7a2a96}.bP{background:#00687a}
+.ru{font-weight:600}.ru [class^=c]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:12px 0}
+.hero>*{border:0;border-radius:14px;padding:12px;text-align:left;color:#fff}.hero>div{background:var(--soft);color:var(--ink)}
+.hero>*{display:flex;flex-direction:column}.hero b{display:block;font-size:22px;line-height:1.2}.hero span,.hero small{display:block}.hero small{font-size:14px;margin-top:4px}
+#m ul,#m ol{padding-left:22px;margin:8px 0}#m li{margin:6px 0}
+.ask{color:#fff;font-size:20px;font-weight:700;border-radius:14px;padding:12px 16px;margin:8px 0}
+.ends div{display:grid;grid-template-columns:5.2em 1fr 1.2fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ex{display:block;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0}
+.ex .ru{font-size:20px;line-height:1.35;margin:0}.ex small,.ex span:not([class]),.ex em{display:block;font-size:15px}.ex small{opacity:.8}.ex em{font-style:normal;color:var(--ink);opacity:.85}.ex>span:not([class]){font-size:17px}
+table{border-collapse:collapse;font-size:16px}.scroll{overflow-x:auto}th{text-align:left;position:sticky;left:0;background:var(--bg)}th,td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.task{background:var(--soft);border-radius:22px;padding:18px 16px;margin:12px 0}.task p{margin:0}.task .ru{font-size:24px;line-height:1.35;margin-top:8px}.gap{letter-spacing:-1px;color:var(--red)}
+.pair{grid-template-columns:1fr 1fr}.pair button{text-align:center;font-size:20px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}.tiles button{width:auto;font-size:19px;font-weight:600}.task .tiles{min-height:56px;margin-top:12px;align-items:center}button:disabled{cursor:default}.tiles button:disabled,.go:disabled{opacity:.35}
+.fe{border-bottom:1px solid var(--line);padding-bottom:10px}.fe>button{border:0}.fe p{margin:0;font-size:15px}.mine{color:var(--red)}.was{opacity:.85}.yes{color:var(--D);font-weight:600}
+#bab{position:fixed;left:0;bottom:env(safe-area-inset-bottom,0px);z-index:9;pointer-events:none;width:min(56vw,250px);animation:bgo 4.2s linear both}
+#bab svg{display:block;width:100%;overflow:visible;filter:none}
+#bab .hop{transform-origin:100px 230px;animation:bhop .42s ease-in-out infinite alternate}
+#bab .skirt{transform-origin:100px 132px;animation:bskirt .42s ease-in-out infinite alternate}
+#bab .head{transform-origin:100px 100px;animation:bhead .42s ease-in-out infinite alternate-reverse}
+#bab .arm{animation:barm .42s ease-in-out infinite alternate}#bab .a{transform-origin:70px 104px}#bab .b{transform-origin:130px 104px;animation-direction:alternate-reverse}
+#bab .leg{animation:bleg .42s ease-in-out infinite alternate}#bab .l{transform-origin:84px 188px}#bab .r{transform-origin:116px 188px;animation-name:bleg2;animation-direction:alternate-reverse}
+@keyframes bgo{0%{transform:translateX(-110%)}40%{transform:translateX(calc(50vw - 60%))}60%{transform:translateX(calc(50vw - 40%))}100%{transform:translateX(105vw)}}
+@keyframes bhop{from{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-16px) rotate(0)}to{transform:translateY(0) rotate(7deg)}}
+@keyframes bskirt{from{transform:skewX(-9deg) scaleX(1.06)}to{transform:skewX(9deg) scaleX(1.06)}}
+@keyframes bhead{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes barm{from{transform:rotate(-16deg)}to{transform:rotate(22deg)}}
+@keyframes bleg{from{transform:rotate(0)}to{transform:rotate(34deg)}}
+@keyframes bleg2{from{transform:rotate(0)}to{transform:rotate(-34deg)}}
+@media (prefers-reduced-motion:reduce){#bab{left:calc(50% - min(28vw,125px))}}
+@media (min-width:700px) and (min-height:500px){
+.wl{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}.wl>:not(.w){grid-column:1/-1}
+.w b{font-size:23px}.w small,.w i,.hint,.fe p,.ex small,.ex em{font-size:17px!important}
+.hero{grid-template-columns:repeat(4,1fr)}.hero>:last-child:nth-child(odd){grid-column:span 2}.hero small{font-size:16px}
+.card{padding:44px 24px}.card b{font-size:52px}.opt{grid-template-columns:1fr 1fr}.opt button{min-height:60px}.task{padding:28px}.task .ru{font-size:32px}
+.three button{font-size:18px}table{font-size:19px}#bab{width:340px}
+}
+@media (min-width:1000px) and (min-height:500px){.hero{grid-template-columns:repeat(7,1fr)}.hero>:last-child:nth-child(odd){grid-column:auto}.hero b{font-size:20px}}
+.chip{color:#fff;border-radius:9px;padding:4px 10px;font-weight:700}.which{margin:14px 0 0}
+</style>
+<main id="m"></main>
+<script>
+{
+const RUWORDS=`Begrüßung und Höflichkeit:приве'т=hallo;здра'вствуйте=guten Tag (förmlich);до'брое у'тро=guten Morgen;до'брый день=guten Tag (tagsüber);до'брый ве'чер=guten Abend;споко'йной но'чи=gute Nacht;до свида'ния=auf Wiedersehen;пока'=tschüss;да=ja;нет=nein;пожа'луйста=bitte;спаси'бо=danke;извини'те=Entschuldigung;хорошо'=gut, in Ordnung;как дела'=wie geht’s;меня' зову'т=ich heiße;я не понима'ю=ich verstehe nicht;помоги'те=helfen Sie mir, Hilfe
+Pronomen und Fragewörter:я=ich;ты=du;он=er;она'=sie (eine Frau);оно'=es;мы=wir;вы=ihr, Sie;они'=sie (mehrere);кто=wer;что=was;где=wo;куда'=wohin;отку'да=woher;когда'=wann;почему'=warum;как=wie;ско'лько=wie viel;како'й=welcher
+Zahlen:ноль=null;оди'н=eins;два=zwei;три=drei;четы'ре=vier;пять=fünf;шесть=sechs;семь=sieben;во'семь=acht;де'вять=neun;де'сять=zehn;оди'ннадцать=elf;двена'дцать=zwölf;два'дцать=zwanzig;три'дцать=dreißig;со'рок=vierzig;пятьдеся'т=fünfzig;сто=hundert;ты'сяча=tausend
+Familie und Menschen:челове'к=der Mensch;мужчи'на=der Mann;же'нщина=die Frau;ребёнок=das Kind;де'ти=die Kinder;ма'льчик=der Junge;де'вочка=das Mädchen;семья'=die Familie;мать=die Mutter;оте'ц=der Vater;роди'тели=die Eltern;сын=der Sohn;дочь=die Tochter;брат=der Bruder;сестра'=die Schwester;ба'бушка=die Großmutter;де'душка=der Großvater;муж=der Ehemann;жена'=die Ehefrau;друг=der Freund;подру'га=die Freundin;сосе'д=der Nachbar;и'мя=der Name
+Körper und Gesundheit:голова'=der Kopf;лицо'=das Gesicht;глаз=das Auge;у'хо=das Ohr;нос=die Nase;рот=der Mund;зуб=der Zahn;во'лосы=die Haare;рука'=die Hand, der Arm;нога'=das Bein, der Fuß;спина'=der Rücken;живо'т=der Bauch;се'рдце=das Herz;врач=der Arzt;больни'ца=das Krankenhaus;апте'ка=die Apotheke
+Haus und Wohnung:дом=das Haus;кварти'ра=die Wohnung;ко'мната=das Zimmer;ку'хня=die Küche;ва'нная=das Badezimmer;дверь=die Tür;окно'=das Fenster;стена'=die Wand;пол=der Fußboden;кры'ша=das Dach;ле'стница=die Treppe;стол=der Tisch;стул=der Stuhl;крова'ть=das Bett;шкаф=der Schrank;ла'мпа=die Lampe;зе'ркало=der Spiegel;ключ=der Schlüssel;сад=der Garten;кни'га=das Buch;су'мка=die Tasche;телефо'н=das Telefon
+Essen und Trinken:хлеб=das Brot;ма'сло=die Butter, das Öl;сыр=der Käse;яйцо'=das Ei;молоко'=die Milch;вода'=das Wasser;чай=der Tee;ко'фе=der Kaffee;сок=der Saft;пи'во=das Bier;вино'=der Wein;мя'со=das Fleisch;ры'ба=der Fisch;ку'рица=das Huhn;суп=die Suppe;карто'фель=die Kartoffel;о'вощи=das Gemüse;фру'кты=das Obst;я'блоко=der Apfel;лук=die Zwiebel;соль=das Salz;са'хар=der Zucker;за'втрак=das Frühstück;обе'д=das Mittagessen;у'жин=das Abendessen;ло'жка=der Löffel;ви'лка=die Gabel;нож=das Messer;таре'лка=der Teller;стака'н=das Glas;ча'шка=die Tasse
+Stadt und Reise:го'род=die Stadt;дере'вня=das Dorf;у'лица=die Straße;мост=die Brücke;магази'н=der Laden;ры'нок=der Markt;шко'ла=die Schule;рабо'та=die Arbeit;банк=die Bank (Geld);по'чта=die Post;рестора'н=das Restaurant;гости'ница=das Hotel;вокза'л=der Bahnhof;по'езд=der Zug;авто'бус=der Bus;маши'на=das Auto;велосипе'д=das Fahrrad;самолёт=das Flugzeug;аэропо'рт=der Flughafen;биле'т=die Fahrkarte;па'спорт=der Reisepass;де'ньги=das Geld;страна'=das Land (Staat);язы'к=die Sprache
+Natur und Tiere:со'лнце=die Sonne;не'бо=der Himmel;пого'да=das Wetter;дождь=der Regen;снег=der Schnee;ве'тер=der Wind;о'блако=die Wolke;земля'=die Erde;мо'ре=das Meer;река'=der Fluss;о'зеро=der See;гора'=der Berg;лес=der Wald;де'рево=der Baum;цвето'к=die Blume;соба'ка=der Hund;ко'шка=die Katze;ло'шадь=das Pferd;коро'ва=die Kuh;пти'ца=der Vogel;медве'дь=der Bär
+Zeit:вре'мя=die Zeit;мину'та=die Minute;час=die Stunde;день=der Tag;неде'ля=die Woche;ме'сяц=der Monat;год=das Jahr;у'тро=der Morgen;ве'чер=der Abend;ночь=die Nacht;сего'дня=heute;за'втра=morgen;вчера'=gestern;сейча'с=jetzt;ра'но=früh;по'здно=spät;всегда'=immer;ча'сто=oft;никогда'=nie;понеде'льник=Montag;вто'рник=Dienstag;среда'=Mittwoch;четве'рг=Donnerstag;пя'тница=Freitag;суббо'та=Samstag;воскресе'нье=Sonntag;весна'=der Frühling;ле'то=der Sommer;о'сень=der Herbst;зима'=der Winter
+Verben:быть=sein;де'лать=machen;идти'=gehen;е'хать=fahren;ви'деть=sehen;слы'шать=hören;говори'ть=sprechen;чита'ть=lesen;писа'ть=schreiben;есть=essen;пить=trinken;спать=schlafen;жить=leben, wohnen;рабо'тать=arbeiten;учи'ться=lernen;знать=wissen, kennen;понима'ть=verstehen;ду'мать=denken;люби'ть=lieben;хоте'ть=wollen;мочь=können;дава'ть=geben;брать=nehmen;покупа'ть=kaufen;плати'ть=bezahlen;открыва'ть=öffnen;закрыва'ть=schließen;ждать=warten;помога'ть=helfen;иска'ть=suchen;спра'шивать=fragen;отвеча'ть=antworten;игра'ть=spielen;гото'вить=kochen
+Eigenschaften und Farben:большо'й=groß;ма'ленький=klein;но'вый=neu;ста'рый=alt;молодо'й=jung;хоро'ший=gut;плохо'й=schlecht;краси'вый=schön;горя'чий=heiß;тёплый=warm;холо'дный=kalt;бы'стрый=schnell;ме'дленный=langsam;дорого'й=teuer;дешёвый=billig;лёгкий=leicht;тяжёлый=schwer (Gewicht);тру'дный=schwierig;чи'стый=sauber;гря'зный=schmutzig;голо'дный=hungrig;уста'лый=müde;больно'й=krank;здоро'вый=gesund;кра'сный=rot;си'ний=dunkelblau;голубо'й=hellblau;зелёный=grün;жёлтый=gelb;чёрный=schwarz;бе'лый=weiß;се'рый=grau;кори'чневый=braun
+Kleine Wörter:и=und;а=und, aber (Gegensatz);но=aber;и'ли=oder;не=nicht;в=in;на=auf;с=mit;без=ohne;для=für;о'чень=sehr;мно'го=viel;ма'ло=wenig;здесь=hier;там=dort;то'же=auch;ещё=noch;уже'=schon;мо'жет быть=vielleicht;ничего'=nichts;всё=alles;потому' что=weil;е'сли=wenn, falls`.split("\n").flatMap(x=>{const i=x.indexOf(":"),th=x.slice(0,i);return x.slice(i+1).split(";").map(y=>{const [r,de]=y.split("=");return {k:r.replace(/'/g,""),r,de,th}})});
+const RUMAP=new Map(RUWORDS.map(t=>[t.k,t])),RUTHEMES=[...new Set(RUWORDS.map(t=>t.th))];
+function russay(w){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang="ru-RU";u.rate=.8;speechSynthesis.speak(u)}
+// Umschrift nach deutscher Art; die englische gilt beim Schreiben auch
+const RUDE={а:"a",б:"b",в:"w",г:"g",д:"d",е:"e",ё:"jo",ж:"sch",з:"s",и:"i",й:"j",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"ch",ц:"z",ч:"tsch",ш:"sch",щ:"schtsch",ъ:"",ы:"y",ь:"",э:"e",ю:"ju",я:"ja"},
+  RUEN={в:"v",ё:"yo",ж:"zh",з:"z",й:"y",х:"kh",ц:"ts",ч:"ch",ш:"sh",щ:"shch",ю:"yu",я:"ya"},
+  RUSAY={"здравствуйте":"sdrástwujte","пожалуйста":"poschálsta","сегодня":"sewódnja","солнце":"sónze","сердце":"sérze","что":"schto","потому что":"potomú schto","ничего":"nitschewó","нет":"njet"};
+function rulat(x,en){
+  let out="",p="";
+  for(const c of x){
+    if(c==="'"){out+="\u0301";continue}
+    if(c==="е"&&(!p||/[аеёиоуыэюяьъ ]/.test(p)))out+=en?"ye":"je";
+    else if(c==="ё"&&/[жчшщ]/.test(p))out+="o\u0301";
+    else out+=(en&&c in RUEN?RUEN[c]:c in RUDE?RUDE[c]:c)+(c==="ё"?"\u0301":"");
+    p=c;
+  }
+  return out.normalize("NFC");
+}
+const rushow=t=>t.r.replace(/'/g,"\u0301"),rulatin=t=>RUSAY[t.k]||rulat(t.r);
+const rufold=x=>x.normalize("NFD").toLowerCase().replace(/[^a-z]/g,"").replace(/w/g,"v").replace(/[jy]/g,"i").replace(/(.)\1+/g,"$1").replace(/i(?=[aeou])/g,"");
+const rucyr=x=>x.normalize("NFC").toLowerCase().replace(/ё/g,"е").replace(/[^а-я ]/g,"").trim().replace(/\s+/g," ");
+function rufits(x,t){
+  if(/[а-яё]/i.test(x))return rucyr(x)===rucyr(t.k);
+  const y=rufold(x);return !!y&&[rulatin(t),rulat(t.r),rulat(t.r,true)].some(z=>rufold(z)===y);
+}
+
+// Reiter Satzstellung. Formen in der Reihenfolge Nominativ, Genitiv, Dativ, Akkusativ, Instrumental, Präpositiv (Einzahl)
+const CASES="NGDAIP",FORMS=Object.fromEntries(`ма'ма ма'мы ма'ме ма'му ма'мой ма'ме
+кни'га кни'ги кни'ге кни'гу кни'гой кни'ге
+ру'чка ру'чки ру'чке ру'чку ру'чкой ру'чке
+сестра' сестры' сестре' сестру' сестро'й сестре'
+вода' воды' воде' во'ду водо'й воде'
+шко'ла шко'лы шко'ле шко'лу шко'лой шко'ле
+маши'на маши'ны маши'не маши'ну маши'ной маши'не
+соба'ка соба'ки соба'ке соба'ку соба'кой соба'ке
+подру'га подру'ги подру'ге подру'гу подру'гой подру'ге
+Шве'ция Шве'ции Шве'ции Шве'цию Шве'цией Шве'ции
+Москва' Москвы' Москве' Москву' Москво'й Москве'
+А'нна А'нны А'нне А'нну А'нной А'нне
+сын сы'на сы'ну сы'на сы'ном сы'не
+брат бра'та бра'ту бра'та бра'том бра'те
+друг дру'га дру'гу дру'га дру'гом дру'ге
+врач врача' врачу' врача' врачо'м враче'
+учи'тель учи'теля учи'телю учи'теля учи'телем учи'теле
+стол стола' столу' стол столо'м столе'
+дом до'ма до'му дом до'мом до'ме
+го'род го'рода го'роду го'род го'родом го'роде
+по'езд по'езда по'езду по'езд по'ездом по'езде
+чай ча'я ча'ю чай ча'ем ча'е
+хлеб хле'ба хле'бу хлеб хле'бом хле'бе
+са'хар са'хара са'хару са'хар са'харом са'харе
+магази'н магази'на магази'ну магази'н магази'ном магази'не
+нож ножа' ножу' нож ножо'м ноже'
+авто'бус авто'буса авто'бусу авто'бус авто'бусом авто'бусе
+окно' окна' окну' окно' окно'м окне'
+молоко' молока' молоку' молоко' молоко'м молоке'
+письмо' письма' письму' письмо' письмо'м письме'
+мо'ре мо'ря мо'рю мо'ре мо'рем мо'ре
+я меня' мне меня' мной мне
+ты тебя' тебе' тебя' тобо'й тебе'
+он его' ему' его' им нём
+она' её ей её ей ней
+мы нас нам нас на'ми нас
+вы вас вам вас ва'ми вас
+они' их им их и'ми них`.split("\n").map(x=>{const f=x.split(" ");return [f[0].replace(/'/g,""),f]}));
+// {Wort.Fall}; mit ! statt Punkt ist es das gesuchte Wort. Satz=deutsch|warum
+const KAP=[
+{c:"N",n:"Nominativ",q:"wer oder was?",use:["Der Nominativ ist die Grundform. So steht das Wort im Wörterbuch und in deiner Vokabelliste.","Er zeigt, wer etwas tut oder was da ist.","„Sein“ lässt man in der Gegenwart weg: Statt „Er ist Arzt“ sagt man „Er Arzt“."],prep:"Steht ohne Präposition.",
+end:["ohne Endung|стол","-а oder -я|книга","-о oder -е|окно"],s:`{мама!N} чита'ет.=Mama liest.|Wer liest? Mama.
+Э'то {окно!N}.=Das ist ein Fenster.|Nach э́то (das ist) steht die Grundform.
+Мой {брат.N} — {врач!N}.=Mein Bruder ist Arzt.|„Ist“ fällt weg. Beide Wörter stehen in der Grundform.
+Где {книга!N}?=Wo ist das Buch?|Was wird gesucht? Das Buch.
+{сын!N} спит.=Der Sohn schläft.|Wer schläft? Der Sohn.
+На {стол.P} стои'т {молоко!N}.=Auf dem Tisch steht Milch.|Was steht dort? Die Milch.
+У {я.G} есть {машина!N}.=Ich habe ein Auto.|Wörtlich: „Bei mir ist ein Auto.“ Was da ist, steht im Nominativ.
+{сестра!N} рабо'тает в {Москва.P}.=Die Schwester arbeitet in Moskau.|Wer arbeitet? Die Schwester.`},
+{c:"G",n:"Genitiv",q:"wessen? wovon?",use:["Er zeigt, wem etwas gehört. Der Besitzer steht hinter der Sache.","Nach нет (es gibt nicht, kein) steht immer der Genitiv.","Auch nach Mengen: ein Glas Wasser."],prep:"у (bei), без (ohne), для (für), из (aus), от (von), до (bis), по́сле (nach)",
+end:["-а oder -я|сын","-ы oder -и|машина","-а oder -я|окно"],s:`Э'то кни'га {сестра!G}.=Das ist das Buch der Schwester.|Wessen Buch? Der Besitzer steht hinten im Genitiv.
+У {брат!G} есть {машина.N}.=Der Bruder hat ein Auto.|у + Genitiv zeigt, wer etwas hat.
+У {я.G} нет {машина!G}.=Ich habe kein Auto.|Nach нет steht der Genitiv.
+{чай.N} без {сахар!G}.=Tee ohne Zucker.|без (ohne) verlangt den Genitiv.
+Стака'н {вода!G}.=Ein Glas Wasser.|Ein Glas wovon? Nach Mengen steht der Genitiv.
+{я.N} из {Швеция!G}.=Ich komme aus Schweden.|из (aus) verlangt den Genitiv.
+Э'то пода'рок для {мама!G}.=Das ist ein Geschenk für Mama.|для (für) verlangt den Genitiv. Im Deutschen wäre es der Akkusativ.
+Здесь нет {окно!G}.=Hier gibt es kein Fenster.|Nach нет steht der Genitiv.`},
+{c:"D",n:"Dativ",q:"wem?",use:["Er zeigt, wem du etwas gibst, schreibst oder sagst.","Auch bei Gefühl und Alter: „Mir ist kalt“, „Dem Bruder sind zwanzig Jahre“.","Achtung: звони́ть (anrufen) steht mit Dativ, anders als im Deutschen."],prep:"к (zu jemandem hin), по (entlang, durch)",
+end:["-у oder -ю|сын","-е|мама","-у oder -ю|окно"],s:`{я.N} даю' {сын!D} {книга.A}.=Ich gebe dem Sohn das Buch.|Wem gebe ich es? Dem Sohn.
+{я!D} хо'лодно.=Mir ist kalt.|Wem ist kalt? Mir.
+{брат!D} два'дцать лет.=Der Bruder ist zwanzig Jahre alt.|Beim Alter steht die Person im Dativ.
+{я.N} звоню' {мама!D}.=Ich rufe Mama an.|звони́ть (anrufen) verlangt den Dativ.
+{мы.N} идём к {врач!D}.=Wir gehen zum Arzt.|к (zu) verlangt den Dativ.
+{я.N} помога'ю {подруга!D}.=Ich helfe der Freundin.|Wem helfe ich? Wie im Deutschen.
+{ты!D} нра'вится {город.N}?=Gefällt dir die Stadt?|Wem gefällt sie? Dir.
+{он.N} пи'шет {учитель!D} {письмо.A}.=Er schreibt dem Lehrer einen Brief.|Wem schreibt er? Dem Lehrer.`},
+{c:"A",n:"Akkusativ",q:"wen oder was? wohin?",use:["Er zeigt, wen oder was die Handlung trifft.","Weibliche Wörter bekommen -у oder -ю.","Männliche Sachen bleiben wie im Nominativ. Männliche Menschen und Tiere sehen aus wie im Genitiv.","Nach в und на steht er auf die Frage „wohin?“."],prep:"в (in, nach), на (auf) bei wohin?, че́рез (durch, in einer Stunde)",
+end:["Sache wie Nominativ|дом;Person wie Genitiv|брат","-у oder -ю|книга","wie Nominativ|письмо"],s:`{я.N} чита'ю {книга!A}.=Ich lese das Buch.|Was lese ich? Weiblich: -а wird zu -у.
+{я.N} ви'жу {дом!A}.=Ich sehe das Haus.|Was sehe ich? Eine männliche Sache bleibt unverändert.
+{я.N} ви'жу {брат!A}.=Ich sehe den Bruder.|Wen sehe ich? Eine männliche Person sieht aus wie im Genitiv.
+{мы.N} е'дем в {Москва!A}.=Wir fahren nach Moskau.|Wohin? Nach в steht dann der Akkusativ.
+{мама.N} лю'бит {сын!A}.=Mama liebt den Sohn.|Wen liebt sie? Person, also wie im Genitiv.
+{он.N} покупа'ет {машина!A}.=Er kauft ein Auto.|Was kauft er? Weiblich: -у.
+{мы.N} идём в {школа!A}.=Wir gehen in die Schule.|Wohin? Akkusativ.
+{я.N} зна'ю {ты!A}.=Ich kenne dich.|Wen kenne ich? Dich.
+{он.N} пи'шет {письмо!A}.=Er schreibt einen Brief.|Was schreibt er? Sächliche Wörter bleiben unverändert.`},
+{c:"I",n:"Instrumental",q:"womit? mit wem?",use:["Diesen Fall gibt es im Deutschen nicht. Er zeigt das Mittel oder Werkzeug, ganz ohne „mit“.","Zusammen mit jemandem oder etwas heißt es с + Instrumental.","Auch beim Beruf: „als Arzt arbeiten“, „Lehrer werden“."],prep:"с (zusammen mit), под (unter), над (über), пе́ред (vor), за (hinter), ме́жду (zwischen), jeweils bei wo?",
+end:["-ом oder -ем|нож","-ой oder -ей|собака","-ом oder -ем|молоко"],s:`{он.N} ре'жет {хлеб.A} {нож!I}.=Er schneidet das Brot mit dem Messer.|Womit? Ein Werkzeug steht ohne с.
+{я.N} пью {чай.A} с {молоко!I}.=Ich trinke Tee mit Milch.|Zusammen mit: с + Instrumental.
+{сестра.N} рабо'тает {врач!I}.=Die Schwester arbeitet als Ärztin.|Als was? Der Beruf steht im Instrumental.
+{мы.N} е'дем {поезд!I}.=Wir fahren mit dem Zug.|Womit? Das Verkehrsmittel steht ohne с.
+{я.N} гуля'ю с {собака!I}.=Ich gehe mit dem Hund spazieren.|Mit wem? с + Instrumental.
+{он.N} говори'т с {друг!I}.=Er spricht mit dem Freund.|Mit wem? с + Instrumental.
+{я.N} хочу' стать {учитель!I}.=Ich will Lehrer werden.|Nach стать (werden) steht der Instrumental.
+{собака.N} лежи'т под {стол!I}.=Der Hund liegt unter dem Tisch.|Wo? Nach под steht dann der Instrumental.`},
+{c:"P",n:"Präpositiv",q:"wo? worüber?",use:["Er steht nur nach einer Präposition, daher der Name.","Nach в und на zeigt er, wo etwas ist.","Nach о zeigt er, worüber man spricht oder woran man denkt.","Wörter auf -ия enden auf -ии: Шве́ция, в Шве́ции."],prep:"в (in), на (auf) bei wo?, о (über, von)",
+end:["-е|стол","-е|школа","-е|окно"],s:`{книга.N} лежи'т на {стол!P}.=Das Buch liegt auf dem Tisch.|Wo? на + Präpositiv.
+{я.N} живу' в {Швеция!P}.=Ich wohne in Schweden.|Wo? Wörter auf -ия enden hier auf -ии.
+{мы.N} говори'м о {книга!P}.=Wir sprechen über das Buch.|Worüber? о + Präpositiv.
+{брат.N} рабо'тает в {школа!P}.=Der Bruder arbeitet in der Schule.|Wo? Vergleiche wohin: в шко́лу.
+{она.N} сиди'т в {автобус!P}.=Sie sitzt im Bus.|Wo? в + Präpositiv.
+{я.N} ду'маю о {ты!P}.=Ich denke an dich.|An wen? о + Präpositiv.
+{мы.N} отдыха'ем на {море!P}.=Wir machen Urlaub am Meer.|Wo? мо́ре sieht hier aus wie die Grundform.
+{он.N} живёт в большо'м {город!P}.=Er wohnt in einer großen Stadt.|Wo? в + Präpositiv.`}];
+// Sätze zum Ordnen: Satz~weitere richtige Reihenfolge=deutsch|warum
+const ORD=`Я чита'ю кни'гу.=Ich lese ein Buch.|Normal ist: wer, Verb, wen oder was.
+Сего'дня я рабо'таю.~Я сего'дня рабо'таю.=Heute arbeite ich.|Anders als im Deutschen rutscht das Verb nicht vor „ich“.
+Где ты живёшь?=Wo wohnst du?|In Fragen steht ein kurzes Wort wie „du“ vor dem Verb.
+Где живёт твоя' сестра'?~Где твоя' сестра' живёт?=Wo wohnt deine Schwester?|Ein Hauptwort steht in Fragen meist hinter dem Verb.
+Я тебя' не понима'ю.~Я не понима'ю тебя'.=Ich verstehe dich nicht.|не steht direkt vor dem Verb.
+Ма'ма даёт сы'ну кни'гу.~Ма'ма даёт кни'гу сы'ну.=Mama gibt dem Sohn das Buch.|Erst wer, dann das Verb, dann wem und was.
+За'втра мы е'дем в Москву'.~Мы за'втра е'дем в Москву'.~Мы е'дем в Москву' за'втра.=Morgen fahren wir nach Moskau.|Die Zeit steht gern vorn, danach geht es normal weiter.
+Я зна'ю, что он до'ма.=Ich weiß, dass er zu Hause ist.|Nach что (dass) wandert nichts ans Ende. „Ist“ fällt weg.
+Мне нра'вится э'тот го'род.~Э'тот го'род мне нра'вится.=Mir gefällt diese Stadt.|Die Person im Dativ steht gern vorn.
+На столе' лежи'т кни'га.=Auf dem Tisch liegt ein Buch.|Das Neue steht am Ende. Hier ist es das Buch.
+Он хорошо' говори'т по-ру'сски.~Он говори'т по-ру'сски хорошо'.=Er spricht gut Russisch.|„Gut“ steht meist vor dem Verb.
+Я хочу' купи'ть маши'ну.=Ich will ein Auto kaufen.|Beide Verben stehen zusammen. „Kaufen“ wandert nicht ans Ende.`.split("\n").map((x,i)=>{const [a,b]=x.split("="),[de,why]=b.split("|");return {id:"o"+i,o:a.split("~"),de,why}});
+const TASKS=new Map(ORD.map(t=>[t.id,t]));
+KAP.forEach((k,i)=>{k.s=k.s.split("\n").map((x,j)=>{const [ru,b]=x.split("="),[de,why]=b.split("|"),t={id:"k"+i+"-"+j,k,ru,de,why};TASKS.set(t.id,t);return t})});
+const acc=x=>x.replace(/'/g,"\u0301"),plain=x=>x.replace(/'/g,""),cap=x=>x[0].toUpperCase()+x.slice(1);
+const latin=x=>cap(x.split(" ").map(o=>{const up=o[0]!==o[0].toLowerCase(),w=o.toLowerCase(),y=(()=>{const [,p,z]=w.match(/^(.*?)([.,?—]*)$/);return (RUSAY[plain(p)]||rulat(p.replace(/его'$/,"ево'").replace(/^по-/,"по-")))+z})();return up?cap(y):y}).join(" "));
+// Satz in Teile zerlegen: {t: Text, c: Fall, w: Grundwort, hit: gesuchtes Wort}
+const parts=ru=>ru.split(/(\{.+?\})/).filter(Boolean).map((x,i)=>{
+  const g=x.match(/^\{(.+)([.!])(.)\}$/);if(!g)return {t:x};
+  const f=FORMS[g[1]][CASES.indexOf(g[3])];return {t:i?f:cap(f),c:g[3],w:g[1],hit:g[2]==="!"};
+});
+const full=ru=>parts(ru).map(p=>p.t).join("");
+const kap=c=>KAP[CASES.indexOf(c)];
+const KEY="russisch-app",$=i=>document.getElementById(i),m=$("m");
+let D={known:[],miss:[],theme:RUTHEMES[0],tab:"voc",mode:"pick",round:null};
+try{D={...D,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
+if(D.theme&&!RUTHEMES.includes(D.theme))D.theme="";
+D.known=D.known.filter(k=>RUMAP.has(k));D.miss=D.miss.filter(k=>RUMAP.has(k));
+if(D.round&&!D.round.keys.every(k=>RUMAP.has(k)))D.round=null;
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const touch=matchMedia("(pointer:coarse)").matches;
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const add=(tag,text,to,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;to.append(n);return n};
+const btn=(text,to,f,cls)=>{const b=add("button",text,to,cls);b.type="button";b.onclick=f;return b};
+const pool=()=>RUWORDS.filter(t=>!D.theme||t.th===D.theme),hush=()=>window.speechSynthesis&&speechSynthesis.cancel();
+let st="",typed="",opts=[],fresh=false,find="";
+// Matrjoschkas, jede in eigenen Farben: Kleid, Schürze, Tuchknoten, Blüten, Haare
+function dolls(){
+  const COL=[["#d8303c","#fff3d6","#ffc93c","#d8303c","#5a2f1a"],["#23954d","#fff","#ff8fb3","#e0457b","#c9762b"],["#f39a1f","#fff3d6","#d8303c","#1f8a45","#2b1a12"],["#8e44ad","#ffe3f0","#ffd84d","#8e44ad","#e2b13c"],["#19a7b8","#fff","#ff7a45","#e8542f","#7a4a24"]];
+  $("dolls").innerHTML=[[52,1],[126,.8],[186,.63],[233,.48],[268,.35]].map(([x,s],i)=>{
+    const [red,w,y,f,h]=COL[i],sk="#ffdcc2";
+    return `<g transform="translate(${x} 150) scale(${s})"><path d="M-30 0Q-50-30-43-58Q-39-76-29-84Q-34-138 0-140Q34-138 29-84Q39-76 43-58Q50-30 30 0Z" fill="${red}"/><path d="M-26 0Q-37-30-29-54Q0-74 29-54Q37-30 26 0Z" fill="${w}"/><circle cy="-107" r="21" fill="${sk}"/><path d="M-21-106Q-20-129 0-129T21-106Q14-119 0-121Q-14-119-21-106Z" fill="${h}"/><circle cx="-8" cy="-106" r="2.500" fill="#10193a"/><circle cx="8" cy="-106" r="2.500" fill="#10193a"/><path d="M-5-97q5 4 10 0" fill="none" stroke="#c8202f" stroke-width="2.500" stroke-linecap="round"/><circle cx="-13" cy="-99" r="4" fill="#f59a94"/><circle cx="13" cy="-99" r="4" fill="#f59a94"/><path d="M0-84L-16-76-12-64 0-76 12-64 16-76Z" fill="${y}"/><g fill="${f}">${[0,72,144,216,288].map(a=>`<ellipse cy="-9" rx="6" ry="9" transform="translate(0 -31) rotate(${a})"/>`).join("")}</g><circle cy="-31" r="5" fill="${y}"/></g>`}).join("");
+  $("sum").textContent=`${D.known.length} von ${RUWORDS.length} Wörtern gelernt`;
+}
+function themes(){
+  const l=add("label","Thema",m),s=add("select","",l);s.id="theme";const kn=new Set(D.known);
+  for(const th of [...RUTHEMES,""]){const w=RUWORDS.filter(t=>!th||t.th===th);add("option",`${th||"Alle Themen"} (${w.filter(t=>kn.has(t.k)).length}/${w.length})`,s).value=th}
+  s.value=D.theme;s.onchange=()=>{D.theme=s.value;D.round=null;st="";find="";keep();draw()};
+}
+function word(t,to,wrong){
+  const b=btn("",to,()=>russay(t.k),"w"+(D.known.includes(t.k)?" k":"")),l=add("span","",b);
+  add("b",rushow(t),l).lang="ru";add("small",rulatin(t),l);const r=add("span",t.de,b);
+  if(wrong!==undefined)add("i",wrong?"Deine Antwort: "+wrong:"Nicht gewusst",l);
+  return b;
+}
+function voc(){
+  themes();vseg();
+  const q=add("input","",m);q.id="q";q.type="search";q.placeholder="Wort suchen, deutsch oder russisch";q.setAttribute("aria-label","Wort suchen");q.value=find;
+  add("p","Antippen spielt die Aussprache ab. Der Strich über dem Vokal zeigt die Betonung.",m,"hint");
+  const list=add("div","",m,"wl"),fill=()=>{
+    list.textContent="";const s=find.trim().toLowerCase(),lat=rufold(s);let th="";
+    // Die Suche geht über alle Themen
+    const hits=s?RUWORDS.filter(t=>t.de.toLowerCase().includes(s)||rucyr(t.k).includes(rucyr(s)||"-")||lat.length>1&&rufold(rulatin(t)).includes(lat)):pool();
+    hits.forEach(t=>{if(t.th!==th){th=t.th;if(s||!D.theme)add("h2",th,list)}word(t,list)});
+    if(!hits.length)add("p","Kein Wort gefunden. Versuch einen kürzeren Suchbegriff.",list);
+    else if(!s)btn("Diese Wörter üben",list,()=>{D.round=null;go("use")},"go wide");
+  };
+  q.oninput=()=>{find=q.value;fill()};fill();
+}
+function start(keys){
+  if(!keys){
+    const all=pool(),kn=new Set(D.known),ms=mix(all.filter(t=>D.miss.includes(t.k))).slice(0,3),rest=all.filter(t=>!ms.includes(t));
+    keys=[...ms,...mix(rest.filter(t=>!kn.has(t.k))),...mix(rest.filter(t=>kn.has(t.k)))].slice(0,10).map(t=>t.k);
+  }
+  keys=mix(keys);D.round={keys,left:[...keys],bad:{},draft:""};next();
+}
+function next(){
+  hush();if(D.round)D.round.ans=0;st="";typed="";opts=[];keep();draw();
+  const i=$("ans");if(i&&!touch)i.focus();
+}
+function grade(ok){
+  const r=D.round,k=r.left[0],fix=st==="no";
+  if(fix){r.left=r.left.filter((x,i)=>!(x===k&&i>0));if(fresh)delete r.bad[k]}
+  D.known=D.known.filter(x=>x!==k);D.miss=D.miss.filter(x=>x!==k);
+  if(ok){D.known.push(k);if(k in r.bad)D.miss.push(k)}
+  else{D.miss.push(k);fresh=!(k in r.bad);if(fresh)r.bad[k]=typed;if(!r.once)r.left.push(k)}
+  fnote("voc",k,ok,typed,r.once,fix);if(ok)babuschka();
+  st=ok?"ok":"no";r.draft="";r.ans=1;keep();dolls();draw();russay(k);
+  const g=m.querySelector("#weiter");if(g&&!touch)g.focus();
+}
+const step=()=>{D.round.left.shift();next()};
+function use(){
+  if(D.tab==="use")themes();
+  vseg();
+  const r=D.round,n=r.keys.length,done=n-new Set(st==="ok"||st&&r.once?r.left.slice(1):r.left).size,bad=r.keys.filter(k=>k in r.bad);
+  add("span","",add("div","",m,"bar")).style.width=done/n*100+"%";
+  if(!r.left.length){
+    add("h2","Runde geschafft",m);add("p",`${n-bad.length} von ${n} beim ersten Versuch richtig.`,m);
+    btn("Neue Runde",m,()=>start(),"go");
+    if(bad.length){btn("Nur die Fehler noch einmal",m,()=>start(bad),"wide");add("h2","Das war noch schwer",m);bad.forEach(k=>word(RUMAP.get(k),m,r.bad[k]))}
+    return;
+  }
+  add("div",`${done} von ${n} Wörtern geschafft`,m);
+  const t=RUMAP.get(r.left[0]),w=D.mode==="write",c=add("div","",m,"card");
+  if(w){add("b",t.de,c);if(st){add("span",rushow(t),c,"a").lang="ru";add("span",rulatin(t),c)}}
+  else{add("b",rushow(t),c).lang="ru";add("span",rulatin(t),c);if(st)add("span",t.de,c,"a")}
+  const text=st==="ok"?"Richtig!":st?(typed?`Noch nicht ganz. Deine Antwort: ${typed}`:r.once?"Schau es dir noch einmal an.":"Das Wort kommt gleich noch einmal."):"";
+  const hear=to=>btn("Anhören",to,()=>russay(t.k)),dunno=to=>btn("Weiß ich nicht",to,()=>{typed="";grade(false)});
+  if(!w){
+    if(!opts.length){const seen=new Set([t.de]);opts=[t];for(const o of [...mix(RUWORDS.filter(x=>x.th===t.th)),...mix(RUWORDS)])if(opts.length<4&&!seen.has(o.de)){seen.add(o.de);opts.push(o)}opts=mix(opts)}
+    const box=add("div","",m,"opt");
+    opts.forEach(o=>{const b=btn(o.de,box,()=>{typed=o.de;grade(o===t)});if(st){b.disabled=true;if(o===t)b.className="y";else if(o.de===typed)b.className="n"}});
+    add("p",text,m,"msg").setAttribute("role","status");
+    const row=add("div","",m,"two");hear(row);if(st)btn("Weiter",row,step,"go").id="weiter";else dunno(row);
+    return;
+  }
+  const f=add("form","",m);
+  if(!st){
+    const l=add("label","Auf Russisch",f),i=add("input","",l);i.id="ans";i.autocomplete="off";i.spellcheck=false;i.setAttribute("autocapitalize","off");i.setAttribute("autocorrect","off");i.setAttribute("enterkeyhint","go");i.value=r.draft||"";
+    i.oninput=()=>{r.draft=i.value;keep()};if(touch)i.onfocus=()=>setTimeout(()=>c.scrollIntoView({block:"start"}),350);
+    add("p","Kyrillisch oder mit lateinischen Buchstaben, zum Beispiel spasibo.",f,"hint");
+  }
+  const msg=add("p",text,f,"msg");msg.setAttribute("role","status");
+  const row=add("div","",f,"two");if(st)hear(row);else dunno(row);
+  const g=add("button",st?"Weiter":"Prüfen",row,"go");g.id="weiter";
+  if(st==="no"&&typed)btn("Meine Antwort stimmt auch",m,()=>grade(true),"wide");
+  f.onsubmit=e=>{e.preventDefault();if(st){step();return}
+    typed=$("ans").value.trim();if(!typed){msg.textContent="Schreib erst das russische Wort in das Feld.";$("ans").focus();return}
+    grade(rufits(typed,t))};
+}
+function draw(){
+  m.textContent="";for(const t of ["day","voc","satz","bad"])$("t-"+t).setAttribute("aria-selected",(D.tab==="use"?"voc":D.tab)===t);
+  $("t-bad").textContent=(n=>n?`Fehler (${n})`:"Fehler")(fopen().length);
+  if(D.tab==="use"&&!D.round){start();return}
+  ({day,voc,use,satz,bad})[D.tab]();
+}
+function go(t){hush();if(D.fx&&t!=="bad")fend();if(st&&D.round)D.round.left.shift();if(sst&&S.round)S.round.left.shift();st=sst="";sans="";sopt=[];built=[];typed="";opts=[];if(D.tab==="day"&&t!=="day")dclose();if(t==="day"&&D.tab!=="day")dopen();for(const r of [D.round,S.round])if(r)r.ans=0;D.tab=t;keep();draw();scrollTo(0,0)}
+for(const t of ["day","voc","satz","bad"])$("t-"+t).onclick=()=>go(t);
+// Reiter Satzstellung
+D.satz={chap:"0",mode:"learn",miss:[],good:[],round:null,...D.satz};
+const S=D.satz;S.miss=S.miss.filter(k=>TASKS.has(k));S.good=S.good.filter(k=>TASKS.has(k));if(S.round&&!S.round.keys.every(k=>TASKS.has(k)))S.round=null;
+let sst="",sans="",sopt=[],built=[];
+const stasks=c=>[...TASKS.values()].filter(t=>c==="all"||(c==="0"?t.o:t.k===KAP[c-1]));
+function line(ru,to,cls,blank){
+  const p=add("p","",to,cls);p.lang="ru";
+  parts(ru).forEach(x=>{if(!x.c)p.append(acc(x.t));else if(x.hit&&blank)add("span","____",p,"gap");else add("span",acc(x.t),p,"c"+x.c)});return p;
+}
+const chip=(c,to)=>add("span",kap(c).n,to,"chip b"+c);
+function sstart(keys){
+  if(!keys){
+    const all=stasks(S.chap).map(t=>t.id),ms=mix(all.filter(k=>S.miss.includes(k))).slice(0,3),rest=all.filter(k=>!ms.includes(k));
+    keys=[...ms,...mix(rest.filter(k=>!S.good.includes(k))),...mix(rest.filter(k=>S.good.includes(k)))].slice(0,10);
+  }
+  keys=mix(keys);S.round={keys,left:[...keys],bad:{}};snext();
+}
+function snext(){hush();if(S.round)S.round.ans=0;sst="";sans="";sopt=[];built=[];keep();draw()}
+function sstep(){S.round.left.shift();snext()}
+function sgrade(ok,say){
+  const r=S.round,k=r.left[0];S.good=S.good.filter(x=>x!==k);S.miss=S.miss.filter(x=>x!==k);
+  if(ok){S.good.push(k);if(k in r.bad)S.miss.push(k)}else{S.miss.push(k);if(!(k in r.bad))r.bad[k]=sans;if(!r.once)r.left.push(k)}
+  fnote("satz",k,ok,sans,r.once);if(ok)babuschka();
+  sst=ok?"ok":"no";r.ans=1;keep();draw();russay(say);const g=$("weiter");if(g){if(!touch)g.focus();g.scrollIntoView({block:"nearest"})}
+}
+function satz(){
+  if(S.chap==="all")S.mode="use";
+  const l=add("label","Kapitel",m),s=add("select","",l);s.id="chap";
+  const cnt=c=>{const a=stasks(c);return ` (${a.filter(t=>S.good.includes(t.id)).length}/${a.length})`};
+  add("option","Satzbau und Überblick"+cnt("0"),s).value="0";
+  KAP.forEach((k,i)=>add("option",k.n+cnt(String(i+1)),s).value=String(i+1));
+  add("option","Alles gemischt üben"+cnt("all"),s).value="all";
+  s.value=S.chap;s.onchange=()=>{S.chap=s.value;S.round=null;if(S.chap==="all")S.mode="use";snext()};
+  if(S.chap!=="all"){
+    const seg=add("div","",m,"two seg");seg.setAttribute("role","group");seg.setAttribute("aria-label","Ansicht");
+    for(const [k,n] of [["learn","Erklärung"],["use","Üben"]])btn(n,seg,()=>{if(S.mode===k)return;if(sst)S.round.left.shift();S.mode=k;snext()}).setAttribute("aria-pressed",S.mode===k);
+  }
+  if(S.mode==="use"||S.chap==="all")return suse();
+  S.chap==="0"?sover():slearn(KAP[S.chap-1]);
+  btn("Jetzt üben",m,()=>{S.mode="use";S.round=null;snext();scrollTo(0,0)},"go wide");
+}
+function sover(){
+  add("h2","Ein Satz mit allen sechs Fällen",m);
+  const HERO="{сестра.N} {Анна.G} пи'шет {брат.D} {письмо.A} {ручка.I} в {поезд.P}.",box=add("div","",m,"hero");
+  const WHO={N:"die Schwester",G:"von Anna",D:"dem Bruder",A:"einen Brief",I:"mit dem Stift",P:"im Zug"};
+  let hold="";
+  parts(HERO).forEach(p=>{
+    if(!p.c){p.t.split(" ").filter(x=>/[а-я]/.test(x)).forEach(x=>{if(x==="в"){hold="в ";return}const d=add("div","",box);add("b",acc(x),d).lang="ru";add("span","schreibt",d);add("small","Verb",d)});return}
+    const b=btn("",box,()=>{S.chap=String(CASES.indexOf(p.c)+1);snext();scrollTo(0,0)},"b"+p.c);add("b",hold+acc(p.t),b).lang="ru";hold="";add("span",WHO[p.c],b);add("small",`${kap(p.c).n}: ${kap(p.c).q}`,b);
+  });
+  add("p","Annas Schwester schreibt dem Bruder im Zug mit dem Stift einen Brief. Tippe auf ein farbiges Feld, um den Fall zu lernen.",m,"hint");
+  btn("Satz anhören",m,()=>russay(plain(full(HERO))));
+  add("h2","So baust du einen Satz",m);
+  const ol=add("ol","",m);["Fang mit der Person an: wer? Sie steht im Nominativ.","Danach kommt das Verb.","Frag dann vom Verb aus: Wem? Dativ. Wen oder was? Akkusativ. Womit? Instrumental.","Ort und Richtung brauchen eine Präposition: wo? Präpositiv, wohin? Akkusativ.","Setz jedes Wort in die Endung, die zu seiner Frage passt."].forEach(x=>add("li",x,ol));
+  add("h2","Die Endung zählt, nicht der Platz",m);
+  add("p","Russisch hat keine Artikel wie „der“ oder „den“. Wer etwas tut und wen es trifft, erkennst du nur an der Endung. Deshalb darfst du umstellen:",m);
+  for(const [ru,de] of [["{мама.N} лю'бит {сын.A}.","Mama liebt den Sohn. Das ist die normale Reihenfolge."],["{сын.A} лю'бит {мама.N}.","Den Sohn liebt Mama. Betont wird: Mama und niemand sonst."]])sline({ru,de},m);
+  add("h2","Regeln für die Reihenfolge",m);
+  const ul=add("ul","",m);["Normal ist: wer, Verb, wem, wen oder was.","Was wichtig oder neu ist, steht am Ende.","„Heute“ oder „morgen“ steht gern vorn. Das Verb bleibt trotzdem hinter der Person.","не (nicht) steht direkt vor dem Wort, das verneint wird, meist vor dem Verb.","Eine Ja/Nein-Frage hat dieselbe Reihenfolge wie die Aussage. Nur die Stimme geht beim wichtigsten Wort hoch."].forEach(x=>add("li",x,ul));
+  add("h2","Ich, du, er in allen Fällen",m);
+  const tb=add("table","",add("div","",m,"scroll")),ps=["я","ты","он","она","мы","вы","они"];
+  KAP.forEach((k,i)=>{const tr=add("tr","",tb);add("th",k.n,tr,"c"+k.c).scope="row";ps.forEach(p=>add("td",acc(FORMS[p][i]),tr).lang="ru")});
+  add("p","Nach einer Präposition bekommen er, sie und sie (mehrere) ein н davor: у него́, с ней, к ним.",m,"hint");
+}
+function sline(t,to){
+  const b=btn("",to,()=>russay(plain(full(t.ru))),"ex");line(t.ru,b,"ru");add("small",latin(full(t.ru)),b);add("span",t.de,b);if(t.why)add("em",t.why,b);
+}
+function slearn(k){
+  const h=add("h2",k.n,m);add("p","Frage: "+k.q,m,"ask b"+k.c);
+  const ul=add("ul","",m);k.use.forEach(x=>add("li",x,ul));
+  add("h2","Endungen in der Einzahl",m);const e=add("div","",m,"ends");
+  k.end.forEach((x,i)=>x.split(";").forEach(y=>{
+    const [en,w]=y.split("|"),f=FORMS[w],d=add("div","",e);add("strong",["männlich","weiblich","sächlich"][i],d);add("span",en,d);
+    const r=add("span","",d);r.lang="ru";r.append(k.c==="N"?"":acc(f[0])+" → ");add("b",acc(f[CASES.indexOf(k.c)]),r,"c"+k.c);
+  }));
+  add("h2","Präpositionen dazu",m);add("p",k.prep,m);
+  add("h2","Beispiele",m);add("p","Das farbige, unterstrichene Wort steht im jeweiligen Fall. Antippen liest den Satz vor.",m,"hint");
+  k.s.forEach(t=>sline(t,m));
+}
+function suse(){
+  if(!S.round){sstart();return}
+  const r=S.round,n=r.keys.length,done=n-new Set(sst==="ok"||sst&&r.once?r.left.slice(1):r.left).size,bad=r.keys.filter(k=>k in r.bad);
+  add("span","",add("div","",m,"bar")).style.width=done/n*100+"%";
+  if(!r.left.length){
+    add("h2","Runde geschafft",m);add("p",`${n-bad.length} von ${n} beim ersten Versuch richtig.`,m);btn("Neue Runde",m,()=>sstart(),"go");
+    if(bad.length){btn("Nur die Fehler noch einmal",m,()=>sstart(bad),"wide");add("h2","Das war noch schwer",m);bad.forEach(k=>{const t=TASKS.get(k);sline(t.o?{ru:t.o[0],de:t.de,why:t.why}:t,m)})}
+    return;
+  }
+  add("div",`${done} von ${n} Sätzen geschafft`,m);
+  const t=TASKS.get(r.left[0]),c=add("div","",m,"task");
+  add("p",t.de,c,"de");
+  if(t.o)sorder(t,c);else sfill(t,c);
+}
+function sfeed(t,sol){
+  add("p",sst==="ok"?"Richtig!":`${sans?"Noch nicht ganz":"So heißt es"}: ${sol}`,m,"msg").setAttribute("role","status");
+  add("p",t.why,m,"hint");
+  const row=add("div","",m,"two");btn("Anhören",row,()=>russay(plain(t.o?t.o[0]:full(t.ru))));btn("Weiter",row,sstep,"go").id="weiter";
+}
+function sfill(t,c){
+  const p=parts(t.ru).find(x=>x.hit),i=CASES.indexOf(p.c),f=FORMS[p.w],good=f[i];
+  line(t.ru,c,"ru",!sst);if(sst)add("small",latin(full(t.ru)),c);
+  add("p",`Welche Form von ${acc(f[0])} passt?`,m).style.marginBottom="8px";
+  if(!sopt.length)sopt=mix([good,...mix([...new Set(f)].filter(x=>x!==good)).slice(0,3)]);
+  const box=add("div","",m,"opt pair");
+  sopt.forEach(o=>{const b=btn(acc(o),box,()=>{sans=o;sgrade(o===good,plain(full(t.ru)))});b.lang="ru";if(sst){b.disabled=true;if(o===good)b.className="y";else if(o===sans)b.className="n"}});
+  if(sst){const q=add("p","",m,"which");chip(p.c,q);q.append(" "+kap(p.c).q);sfeed(t,acc(good));}
+  else btn("Weiß ich nicht",m,()=>{sans="";sgrade(false,plain(full(t.ru)))},"wide");
+}
+function sorder(t,c){
+  // Ohne großen Anfangsbuchstaben und Satzzeichen, damit nichts die Reihenfolge verrät
+  const clean=x=>x.replace(/[.,?]/g,"").split(" ").map((w,i)=>i?w:w[0].toLowerCase()+w.slice(1)),sol=clean(t.o[0]);
+  if(!sopt.length){do sopt=mix(sol);while(t.o.some(x=>clean(x).join(" ")===sopt.join(" ")))}
+  if(sst){const p=add("p",acc(sst==="ok"&&sans?sans:t.o[0]),c,"ru");p.lang="ru";add("small",latin(sst==="ok"&&sans?sans:t.o[0]),c)}
+  else{
+    const a=add("div","",c,"tiles");a.lang="ru";if(!built.length)add("span","Tippe die Wörter in der richtigen Reihenfolge an.",a).lang="de";
+    built.forEach((j,i)=>btn(acc(sopt[j]),a,()=>{built.splice(i,1);draw()}));
+    const b=add("div","",m,"tiles");b.lang="ru";sopt.forEach((w,j)=>{const x=btn(acc(w),b,()=>{built.push(j);draw()});x.disabled=built.includes(j)});
+    const row=add("div","",m,"two");btn("Weiß ich nicht",row,()=>{sans="";sgrade(false,plain(t.o[0]))});
+    const g=btn("Prüfen",row,()=>{const mine=built.map(j=>sopt[j]).join(" "),hit=t.o.find(x=>clean(x).join(" ")===mine);sans=hit||mine;sgrade(!!hit,plain(hit||t.o[0]))},"go");g.disabled=built.length<sopt.length;
+    return;
+  }
+  if(sst==="no"&&sans)add("p","Deine Reihenfolge: "+acc(sans),m,"hint");
+  sfeed(t,acc(t.o[0]));
+}
+// Fehler des Tages: {date, voc: {Wort: [Antworten]}, satz: {Satz: [Antworten]}, done: {"voc:Wort": richtig}}
+const tday=()=>new Date().toLocaleDateString("sv-SE"),fhas={voc:RUMAP,satz:TASKS};
+if(!D.tag){D.tag={date:tday(),voc:{},satz:{},done:{}};D.miss.forEach(k=>D.tag.voc[k]=[]);S.miss.forEach(k=>D.tag.satz[k]=[])}
+function ftag(){
+  if(D.tag.date!==tday()&&!D.fx)D.tag={date:tday(),voc:{},satz:{},done:{}};
+  for(const a in fhas)for(const k in D.tag[a])if(!fhas[a].has(k))delete D.tag[a][k];
+  return D.tag;
+}
+function fnote(a,k,ok,answer,once,fix){
+  const t=ftag();
+  if(once){t.done[a+":"+k]=ok;return}
+  if(!ok){(t[a][k]=t[a][k]||[]).push(answer);delete t.done[a+":"+k]}
+  else if(fix&&t[a][k]){t[a][k].pop();if(!t[a][k].length)delete t[a][k]}
+}
+const fall=()=>{const t=ftag();return ["voc","satz"].flatMap(a=>Object.keys(t[a]).map(k=>[a,k]))},fopen=()=>fall().filter(([a,k])=>!((a+":"+k) in D.tag.done));
+// Jeder Fehler kommt genau einmal dran: erst Wörter, dann Sätze. Die normalen Runden warten so lange
+function fstart(list){
+  const mk=a=>{const keys=mix(list.filter(x=>x[0]===a).map(x=>x[1]));return keys.length?{keys,left:[...keys],bad:{},draft:"",once:true}:null};
+  D.fx={old:[D.round,S.round],n:list.length,list};D.round=mk("voc");S.round=mk("satz");
+  st=sst=typed=sans="";opts=[];sopt=[];built=[];keep();draw();scrollTo(0,0);
+}
+function fend(){[D.round,S.round]=D.fx.old;D.fx=null;st=sst=typed=sans="";opts=[];sopt=[];built=[];keep()}
+function bad(){
+  if(D.fx){
+    const a=D.round&&D.round.left.length,b=S.round&&S.round.left.length;
+    if(a||b){
+      const done=D.fx.n-(a||0)-(b||0)+1;add("h2",`Fehler ${done} von ${D.fx.n}`,m);a?use():suse();
+      btn("Üben beenden",m,()=>{hush();fend();draw()},"wide");return;
+    }
+    const good=D.fx.list.filter(([x,k])=>D.tag.done[x+":"+k]).length;
+    add("h2","Alle Fehler einmal geübt",m);add("p",`${good} von ${D.fx.n} waren jetzt richtig.`,m);fend();
+  }
+  const all=fall(),open=fopen();
+  add("h2","Deine Fehler von heute",m);
+  if(!all.length){add("p","Heute hast du noch keinen Fehler gemacht. Was du beim Üben falsch hast, steht dann hier.",m)}
+  else{
+    if(open.length)btn(open.length===1?"Den Fehler einmal üben":`Alle ${open.length} einmal üben`,m,()=>fstart(open),"go");
+    else btn(all.length===1?"Den Fehler noch einmal üben":`Alle ${all.length} noch einmal üben`,m,()=>fstart(all),"go");
+    for(const [a,name] of [["voc","Vokabeln"],["satz","Satzstellung"]]){
+      const ks=Object.keys(D.tag[a]).reverse();if(!ks.length)continue;add("h2",`${name} (${ks.length})`,m);
+      ks.forEach(k=>{
+        const box=add("div","",m,"fe"),d=D.tag.done[a+":"+k];
+        if(a==="voc")word(RUMAP.get(k),box);else{const t=TASKS.get(k);sline(t.o?{ru:t.o[0],de:t.de,why:t.why}:t,box)}
+        const ans=[...new Set(D.tag[a][k].map(x=>x?acc(x):"nicht gewusst"))];
+        if(ans.length)add("p",(ans.length>1?"Deine Antworten: ":"Deine Antwort: ")+ans.join(" / "),box,"mine");
+        add("p",d===undefined?"Noch nicht wiederholt":d?"Wiederholt: richtig":"Wiederholt: wieder falsch",box,"was"+(d?" yes":""));
+      });
+    }
+  }
+  const old=[...D.miss.filter(k=>!(k in D.tag.voc)).map(k=>["voc",k]),...S.miss.filter(k=>!(k in D.tag.satz)).map(k=>["satz",k])];
+  if(old.length){add("h2","Von früheren Tagen",m);btn(old.length===1?"1 älteren Fehler üben":`${old.length} ältere Fehler üben`,m,()=>fstart(old))}
+}
+// Babuschka tanzt bei jeder richtigen Antwort über den Bildschirm
+let babt;
+function babuschka(){
+  const o=$("bab");if(o)o.remove();clearTimeout(babt);
+  const d=add("div","",document.body);d.id="bab";d.setAttribute("aria-hidden","true");
+  const fl=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,72,144,216,288].map(a=>`<ellipse cy="-6" rx="4" ry="6" fill="${c}" transform="rotate(${a})"/>`).join("")}<circle r="3.500" fill="#ffc93c"/></g>`;
+  d.innerHTML=`<svg viewBox="0 0 200 240"><g class="hop">
+<g class="leg l"><path d="M84 190V216" stroke="#f3d9c4" stroke-width="13"/><path d="M92 214V230H62Q62 219 78 214Z" fill="#5a2f1a"/></g>
+<g class="leg r"><path d="M116 190V216" stroke="#f3d9c4" stroke-width="13"/><path d="M108 214V230H138Q138 219 122 214Z" fill="#5a2f1a"/></g>
+<g class="arm a"><path d="M70 104Q38 96 32 62" fill="none" stroke="#a9bdf5" stroke-width="19" stroke-linecap="round"/><path d="M70 104Q38 96 32 62" fill="none" stroke="#1d3fa8" stroke-width="2" stroke-dasharray="1 7"/><circle cx="31" cy="52" r="9" fill="#ffdcc2"/><path d="M29 46L6 32 12 54 2 66 30 56Z" fill="#ffc93c"/></g>
+<g class="arm b"><path d="M130 104Q162 96 168 62" fill="none" stroke="#a9bdf5" stroke-width="19" stroke-linecap="round"/><path d="M130 104Q162 96 168 62" fill="none" stroke="#1d3fa8" stroke-width="2" stroke-dasharray="1 7"/><circle cx="169" cy="52" r="9" fill="#ffdcc2"/></g>
+<path d="M66 140Q60 98 82 90H118Q140 98 134 140Z" fill="#a9bdf5"/>
+<g class="skirt"><path d="M66 132H134Q152 160 176 194Q160 206 144 198Q122 210 100 200Q78 210 56 198Q40 206 24 194Q48 160 66 132Z" fill="#d8202f"/><path d="M27 189Q41 199 56 190Q78 202 100 192Q122 202 144 190Q159 199 173 189" fill="none" stroke="#ffc93c" stroke-width="5"/><path d="M78 134H122L132 178Q100 192 68 178Z" fill="#fff"/>${fl(100,162,1.1,"#d8202f")}${fl(48,176,.8,"#fff")}${fl(152,176,.8,"#fff")}</g>
+<g class="head"><path d="M100 8Q146 10 144 58Q143 84 122 96L100 104 78 96Q57 84 56 58Q54 10 100 8Z" fill="#1f8a45"/><ellipse cx="100" cy="59" rx="29" ry="31" fill="#ffdcc2"/><path d="M71 54Q74 28 100 27T129 54Q116 36 100 36T71 54Z" fill="#d9dde6"/><path d="M83 53q6-7 12 0M105 53q6-7 12 0" fill="none" stroke="#10193a" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="67" r="6" fill="#f59a94"/><circle cx="120" cy="67" r="6" fill="#f59a94"/><path d="M88 71Q100 85 112 71Z" fill="#b3172a"/><path d="M100 95L78 90 74 110 100 99 126 110 122 90Z" fill="#17703a"/>${fl(100,18,.7,"#fff")}${fl(68,36,.6,"#fff")}${fl(132,36,.6,"#fff")}</g></g></svg>`;
+  babt=setTimeout(()=>d.remove(),4300);
+}
+// Täglich: 5 Vokabeln und 5 Sätze mit den Fällen. Der Stand bleibt erhalten, wenn man den Reiter wechselt
+const DAYN=5;
+function dnew(){
+  const kn=new Set(D.known),old=mix(D.miss).slice(0,1),neu=RUWORDS.filter(t=>!kn.has(t.k)&&!old.includes(t.k));
+  // Neue Wörter zuerst aus dem gewählten Thema, sonst der Reihe nach
+  const v=[...old,...neu.filter(t=>t.th===D.theme).map(t=>t.k),...neu.map(t=>t.k),...mix(RUWORDS).map(t=>t.k)];
+  const left=[...TASKS.values()].filter(t=>t.k),cs=mix(KAP).sort((a,b)=>a.s.filter(t=>S.good.includes(t.id)).length-b.s.filter(t=>S.good.includes(t.id)).length);
+  const s=cs.slice(0,DAYN).map(k=>{const a=mix(left.filter(t=>t.k===k));return (a.find(t=>S.miss.includes(t.id))||a.find(t=>!S.good.includes(t.id))||a[0]).id});
+  const mk=a=>{const keys=[...new Set(a)].slice(0,DAYN);return {keys,left:mix(keys),bad:{},draft:""}};
+  D.day={date:tday(),v:mk(v),s:mk(s),step:"v",seen:false};
+}
+function dopen(){if(!D.day||D.day.date!==tday())dnew();D.day.old=[D.round,S.round];D.round=D.day.v;S.round=D.day.s}
+function dclose(){[D.round,S.round]=D.day.old||[null,null];D.day.old=null}
+const dcount=(r,ok)=>r.keys.length-new Set(ok?r.left.slice(1):r.left).size;
+function day(){
+  if(D.day.date!==tday()&&!st&&!sst){dclose();dopen();keep()}
+  const d=D.day,v=D.round,s=S.round,nv=dcount(v,st==="ok"),ns=dcount(s,sst==="ok"),seg=add("div","",m,"two seg");
+  seg.setAttribute("role","group");seg.setAttribute("aria-label","Teile");
+  for(const [k,n] of [["v",`1. Vokabeln ${nv}/${v.keys.length}`],["s",`2. Fälle ${ns}/${s.keys.length}`]])btn(n,seg,()=>{if(d.step===k)return;dmove(k)}).setAttribute("aria-pressed",d.step===k);
+  if(d.step==="v"){
+    if(!d.seen){
+      add("h2",`Deine ${v.keys.length} Vokabeln für heute`,m);add("p","Hör sie dir an und präge sie dir ein. Danach frage ich sie ab.",m);
+      v.keys.forEach(k=>word(RUMAP.get(k),m));btn("Jetzt abfragen",m,()=>{d.seen=true;next();scrollTo(0,0)},"go wide");return;
+    }
+    if(v.left.length)return use();
+    add("h2","Vokabeln geschafft",m);
+    if(s.left.length)btn(`Weiter zu den ${s.keys.length} Sätzen`,m,()=>dmove("s"),"go");
+  }else{
+    if(s.left.length)return suse();
+    add("h2","Sätze geschafft",m);
+    if(v.left.length)btn("Weiter zu den Vokabeln",m,()=>dmove("v"),"go");
+  }
+  if(!v.left.length&&!s.left.length){
+    const n=fopen().length;add("p","Dein Tag ist geschafft! Morgen gibt es neue Aufgaben.",m,"ask bD");
+    if(n)btn(n===1?"1 Fehler von heute üben":`${n} Fehler von heute üben`,m,()=>go("bad"),"go");
+  }
+  add("h2","Zum Nachlesen",m);
+  d.step==="v"?v.keys.forEach(k=>word(RUMAP.get(k),m)):s.keys.forEach(k=>sline(TASKS.get(k),m));
+}
+function dmove(k){if(st)D.round.left.shift();if(sst)S.round.left.shift();D.day.step=k;hush();st=sst=typed=sans="";opts=[];sopt=[];built=[];keep();draw();scrollTo(0,0)}
+// Umschalter im Reiter Vokabeln
+function vseg(){
+  const own=D.tab==="voc"||D.tab==="use",seg=add("div","",m,"two seg"+(own?" three":""));seg.setAttribute("role","group");seg.setAttribute("aria-label","Ansicht");
+  for(const [k,n] of [...(own?[["list","Wörterliste"]]:[]),["pick","Auswählen"],["write","Schreiben"]]){
+    const on=k==="list"?D.tab==="voc":D.tab!=="voc"&&D.mode===k;
+    btn(n,seg,()=>{if(on)return;if(k==="list")return go("voc");D.mode=k;if(D.tab==="voc")go("use");else if(st)step();else next()}).setAttribute("aria-pressed",on);
+  }
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&D.tab==="day"&&D.day.date!==tday()&&!st&&!sst)draw()});
+// Nach dem Neuladen: schon beantwortete Aufgabe nicht noch einmal stellen
+for(const r of [D.round,S.round])if(r&&r.ans){r.left.shift();r.ans=0}
+if(D.day&&![...D.day.v.keys.map(k=>RUMAP.has(k)),...D.day.s.keys.map(k=>TASKS.has(k))].every(Boolean)){if(D.tab==="day")dclose();D.day=null}
+if(!D.day){if(D.fx)fend();D.tab="day";dopen()}else if(D.tab==="day"){const o=D.day.old;if(D.round)D.day.v=D.round;if(S.round)D.day.s=S.round;if(D.day.date!==tday()){dclose();dopen()}else D.day.old=o}
+keep();
+dolls();draw();
+}
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
